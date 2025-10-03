@@ -1,0 +1,23 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "nome": "Isabela dos Santos Pinto",
+      "nomeUsuario": "devbelasp",
+      "email": "isa.bela360@hotmail.com"
+    },
+    {
+      "id": "2",
+      "nome": "Manuela de Lacerda Soares",
+      "nomeUsuario": "manuelalacerda",
+      "email": "manuelalacerda88@gmail.com"
+    },
+    {
+      "id": "3",
+      "nome": "Andrei de Paiva Gibbini",
+      "nomeUsuario": "Andrei-Gibbini",
+      "email": "andreigibbini52@gmail.com"
+    }
+  ]
+}
+ 
