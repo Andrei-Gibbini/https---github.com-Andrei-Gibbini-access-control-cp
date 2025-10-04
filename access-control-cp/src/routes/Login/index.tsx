@@ -1,10 +1,11 @@
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import type { TipoUsuarioLogin } from '../../types/tipoUsuario';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 
 
 export default function Login() {
+    const navigate = useNavigate();
 
     const {
         register,
