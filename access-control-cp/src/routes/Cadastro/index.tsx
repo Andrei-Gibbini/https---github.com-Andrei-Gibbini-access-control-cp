@@ -82,8 +82,15 @@ export default function Cadastro() {
                         <input
                             type="text"
                             id="nomeUsuario"
-                            {...register('nomeUsuario', { required: true })}
+                            {...register("nomeUsuario", {
+                                required: "O nome de usuário é obrigatório.",
+                                minLength: { value: 3, message: "O usuário deve ter no mínimo 3 caracteres." }
+                            })}
                         />
+                        {errors.nomeUsuario && (
+                            <p >{errors.nomeUsuario.message}</p>
+                        )}
+                        {userError && <p>{userError}</p>}
                     </div>
 
                     <div>
