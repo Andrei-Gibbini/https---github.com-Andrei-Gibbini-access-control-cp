@@ -68,8 +68,11 @@ export default function Login() {
           <input
             id="email"
             type="email"
-            {...register("email", { required: true })}
+            {...register("email", {
+              required: "O e-mail é obrigatório",
+            })}
           />
+          {errors.email && <p>{errors.email.message}</p>}
         </div>
 
         <div>
