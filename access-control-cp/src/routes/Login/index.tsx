@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import type { TipoUsuarioLogin } from '../../types/tipoUsuario';
+import { Link } from 'react-router-dom';
 
 
 
@@ -44,6 +45,12 @@ export default function Login() {
                     <button type="submit">Entrar</button>
                 </div>
             </form>
+            <p className="login-prompt">
+                Não tem conta?
+                <Link to="/cadastro" className="login-link">
+                    Cadastre-se aqui
+                </Link>
+            </p>
         </main>
     );
 }
