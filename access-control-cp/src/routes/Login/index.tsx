@@ -49,7 +49,9 @@ export default function Login() {
         <h1 className="form-title">Login de Usuário</h1>
         <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
           <div>
-            <label className="form-label" htmlFor="nomeUsuario">Nome de Usuário:</label>
+            <label className="form-label" htmlFor="nomeUsuario">
+              Nome de Usuário:
+            </label>
             <input
               id="nomeUsuario"
               type="text"
@@ -62,24 +64,32 @@ export default function Login() {
                 },
               })}
             />
-            {errors.nomeUsuario && <p className="error-message">{errors.nomeUsuario.message}</p>}
+            {errors.nomeUsuario && (
+              <p className="error-message">{errors.nomeUsuario.message}</p>
+            )}
           </div>
 
           <div>
-            <label className="form-label" htmlFor="email">Email:</label>
+            <label className="form-label" htmlFor="email">
+              Email:
+            </label>
             <input
               id="email"
               type="email"
-               className="form-input"
+              className="form-input"
               {...register("email", {
                 required: "O e-mail é obrigatório",
               })}
             />
-            {errors.email && <p className="error-message">{errors.email.message}</p>}
+            {errors.email && (
+              <p className="error-message">{errors.email.message}</p>
+            )}
           </div>
 
           <div>
-            <button className="submit-button" type="submit">Entrar</button>
+            <button className="submit-button" type="submit">
+              Entrar
+            </button>
           </div>
         </form>
         <p className="login-prompt">
