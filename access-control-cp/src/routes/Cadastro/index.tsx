@@ -1,9 +1,12 @@
-import { useForm } from 'react-hook-form';
-
+import { useForm, type SubmitHandler } from 'react-hook-form';
 import type { TipoUsuario } from '../../types/tipoUsuario';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 
 export default function Cadastro() {
+    const navigate = useNavigate();
+    const [userError, setUserError] = useState('');
+    const [emailError, setEmailError] = useState('');
 
     const {
         register,
@@ -13,9 +16,43 @@ export default function Cadastro() {
         mode: "onSubmit",
     });
 
-    const onSubmit = (data: TipoUsuario) => {
-        console.log("Dados de cadastro (apenas simulação):", data);
-        alert('Formulário submetido. Próxima Etapa: Verificar Duplicidade e POST.');
+    const onSubmit: SubmitHandler<TipoUsuario> = async (data) => {
+        setUserError('');
+        setEmailError('');
+
+        try {
+            const userCheckResp = await fetch(`http://localhost:3001/usuarios?nomeUsuario=${data.nomeUsuario}`);
+            const userExistente = await userCheckResp.json();
+
+            if (userExistente.length > 0) {
+                setUserError("Este nome de usuário já está em uso.");
+                return;
+            }
+
+            const emailCheckResp = await fetch(`http://localhost:3001/usuarios?email=${data.email}`);
+            const emailExistente = await emailCheckResp.json();
+
+            if (emailExistente.length > 0) {
+                setEmailError("Este e-mail já está cadastrado.");
+                return;
+            }
+
+            const resp = await fetch("http://localhost:3001/usuarios", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            if (!resp.ok) {
+                throw new Error(`Falha no cadastro (HTTP ${resp.status})`);
+            }
+
+            alert("Cadastro feito com sucesso!");
+            navigate("/");
+        } catch (error) {
+            alert("Erro ao cadastrar!");
+            console.error("Erro ao cadastrar:", error);
+        }
     };
 
     return (
