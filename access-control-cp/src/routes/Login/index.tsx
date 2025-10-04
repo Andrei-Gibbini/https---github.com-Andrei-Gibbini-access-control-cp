@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { useForm, type SubmitHandler } from 'react-hook-form';
 import type { TipoUsuarioLogin } from '../../types/tipoUsuario';
 import { Link } from 'react-router-dom';
 
@@ -14,10 +14,37 @@ export default function Login() {
         mode: "onSubmit",
     });
 
-    const onSubmit = (data: TipoUsuarioLogin) => {
-        console.log("Dados de login:", data);
-        alert('Simulação de Login. Próxima Etapa: Check User.');
+    const checarUsuario = async (data: TipoUsuarioLogin) => {
+        const url = `http://localhost:3001/usuarios?nomeUsuario=${data.nomeUsuario}&email=${data.email}`;
+        try {
+            const resp = await fetch(url);
+            if (!resp.ok) {
+                throw new Error("Falha na consulta ao servidor.");
+            }
+            const users = await resp.json();
+            if (users.length === 1) {
+                localStorage.setItem('usuario', JSON.stringify(users[0]));
+                return true;
+            }
+            return false;
+        } catch (error) {
+            console.error("Erro na requisição de login:", error);
+            return false;
+        }
     };
+
+    const onSubmit: SubmitHandler<TipoUsuarioLogin> = async (data) => {
+        const successo = await checarUsuario(data);
+
+        if (successo) {
+            alert('Login realizado com sucesso!');
+            navigate('/usuario');
+        } else {
+
+            alert('Credenciais inválidas. Tente novamente!');
+        }
+    };
+
 
     return (
         <main>
