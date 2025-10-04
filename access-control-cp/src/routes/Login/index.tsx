@@ -44,47 +44,51 @@ export default function Login() {
   };
 
   return (
-    <main>
-      <h1>Login de Usuário</h1>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div>
-          <label htmlFor="nomeUsuario">Nome de Usuário:</label>
-          <input
-            id="nomeUsuario"
-            type="text"
-            {...register("nomeUsuario", {
-              required: "O nome de usuário é obrigatório",
-              minLength: {
-                value: 3,
-                message: "O nome de usuário deve ter no mínimo 3 caracteres.",
-              },
-            })}
-          />
-          {errors.nomeUsuario && <p>{errors.nomeUsuario.message}</p>}
-        </div>
+    <main className="main-container">
+      <div className="form-container">
+        <h1 className="form-title">Login de Usuário</h1>
+        <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
+          <div>
+            <label className="form-label" htmlFor="nomeUsuario">Nome de Usuário:</label>
+            <input
+              id="nomeUsuario"
+              type="text"
+              className="form-input"
+              {...register("nomeUsuario", {
+                required: "O nome de usuário é obrigatório",
+                minLength: {
+                  value: 3,
+                  message: "O nome de usuário deve ter no mínimo 3 caracteres.",
+                },
+              })}
+            />
+            {errors.nomeUsuario && <p className="error-message">{errors.nomeUsuario.message}</p>}
+          </div>
 
-        <div>
-          <label htmlFor="email">Email:</label>
-          <input
-            id="email"
-            type="email"
-            {...register("email", {
-              required: "O e-mail é obrigatório",
-            })}
-          />
-          {errors.email && <p>{errors.email.message}</p>}
-        </div>
+          <div>
+            <label className="form-label" htmlFor="email">Email:</label>
+            <input
+              id="email"
+              type="email"
+               className="form-input"
+              {...register("email", {
+                required: "O e-mail é obrigatório",
+              })}
+            />
+            {errors.email && <p className="error-message">{errors.email.message}</p>}
+          </div>
 
-        <div>
-          <button type="submit">Entrar</button>
-        </div>
-      </form>
-      <p className="login-prompt">
-        Não tem conta?
-        <Link to="/cadastro" className="login-link">
-          Cadastre-se aqui
-        </Link>
-      </p>
+          <div>
+            <button className="submit-button" type="submit">Entrar</button>
+          </div>
+        </form>
+        <p className="login-prompt">
+          Não tem conta?
+          <Link to="/cadastro" className="login-link">
+            Cadastre-se aqui
+          </Link>
+        </p>
+      </div>
     </main>
   );
 }
