@@ -57,47 +57,65 @@ export default function Cadastro() {
 
     return (
         <main>
-            <h1>Cadastro de Usuário</h1>
+            <div>
+                <h1 >Cadastro de Usuário</h1>
 
-            <form onSubmit={handleSubmit(onSubmit)}>
+                <form onSubmit={handleSubmit(onSubmit)}>
 
-                <div>
-                    <label htmlFor="nome">Nome:</label>
-                    <input
-                        type="text"
-                        id="nome"
-                        {...register('nome', { required: true })}
-                    />
-                </div>
+                    <div>
+                        <label htmlFor="nome" >Nome:</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            {...register("nome", {
+                                required: "O nome é obrigatório.",
+                                minLength: { value: 3, message: "O nome deve ter no mínimo 3 caracteres." }
+                            })}
+                        />
+                        {errors.nome && (
+                            <p>{errors.nome.message}</p>
+                        )}
+                    </div>
 
-                <div>
-                    <label htmlFor="nomeUsuario">Nome de Usuário:</label>
-                    <input
-                        type="text"
-                        id="nomeUsuario"
-                        {...register('nomeUsuario', { required: true })}
-                    />
-                </div>
+                    <div>
+                        <label htmlFor="nomeUsuario">Nome de Usuário:</label>
+                        <input
+                            type="text"
+                            id="nomeUsuario"
+                            {...register('nomeUsuario', { required: true })}
+                        />
+                    </div>
 
-                <div>
-                    <label htmlFor="email">Email:</label>
-                    <input
-                        type="email"
-                        id="email"
-                        {...register('email', { required: true })}
-                    />
-                </div>
+                    <div>
+                        <label htmlFor="email">Email:</label>
+                        <input
+                            type="email"
+                            id="email"
+                            {...register("email", {
+                                required: "O e-mail é obrigatório.",
+                                pattern: {
+                                    value: /^\S+@\S+$/i,
+                                    message: "Formato de e-mail inválido."
+                                }
+                            })}
+                        />
+                        {errors.email && (
+                            <p >{errors.email.message}</p>
+                        )}
+                        {emailError && <p>{emailError}</p>}
+                    </div>
 
-                <div>
-                    <button type="submit">Cadastrar</button>
-                </div>
-            </form>
-            <p className="login-prompt">
-                Já tem uma conta?
-                <Link to="/" className="login-link">
-                    Faça Login
-                </Link>
-            </p>
+                    <div>
+                        <button type="submit">Cadastrar</button>
+                    </div>
+                </form>
+                <p>
+                    Já tem uma conta?
+                    <Link to="/" >
+                        Faça Login
+                    </Link>
+                </p>
+            </div>
         </main>
     );
 }
