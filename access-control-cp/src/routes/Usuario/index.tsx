@@ -19,18 +19,32 @@ export default function Usuario() {
   }, [navigate]);
 
   const handleLogout = () => {
-    localStorage.removeItem('usuario');
-        navigate('/');
+    localStorage.removeItem("usuario");
+    navigate("/");
   };
 
   return (
     <main>
       <h1>Página do Usuário</h1>
-      <p>
-        Os dados de {usuario ? usuario.nome : "perfil"} aparecerão aqui após a
-        autenticação.
-      </p>
-      <button onClick={handleLogout}>Sair</button>
+
+      {usuario ? (
+        <div>
+          <h2>Bem-vindo(a), {usuario.nome}!</h2>
+
+          <div>
+            <p>
+              <strong>Nome Completo:</strong> {usuario.nome}
+            </p>
+            <p>
+              <strong>E-mail:</strong> {usuario.email}
+            </p>
+          </div>
+
+          <button onClick={handleLogout}>Sair do Sistema</button>
+        </div>
+      ) : (
+        <p>Verificando credenciais...</p>
+      )}
     </main>
   );
 }
