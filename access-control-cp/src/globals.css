@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+    scroll-behavior: smooth;
+}
+
+@layer {
+    .main-container {
+        @apply flex justify-center items-center min-h-screen bg-gradient-to-br from-amber-300 to-gray-200 p-4;
+    }
+
+    .form-container {
+        @apply p-8 bg-white shadow-2xl rounded-2xl w-full max-w-md transition-shadow duration-300 ease-in-out;
+    }
+
+    .form-title {
+        @apply text-3xl font-bold mb-6 text-center bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent;
+    }
+
+    .form-label {
+        @apply block text-sm font-medium text-gray-700 mb-2;
+    }
+
+    .form-input {
+        @apply w-full px-4 py-3 bg-gray-100 rounded-lg transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-500;
+    }
+
+    .submit-button {
+        @apply w-full py-3 px-4 font-semibold rounded-lg shadow-md text-white bg-gradient-to-r from-indigo-600 to-purple-600 transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
+    }
+
+    .error-message {
+        @apply mt-2 text-sm text-red-600;
+    }
+
+    .login-prompt {
+        @apply mt-8 text-center text-sm text-gray-600;
+    }
+
+    .login-link {
+        @apply font-medium text-indigo-600 ml-1 transition-colors duration-150 ease-in-out hover:text-purple-600 hover:underline;
+    }
+
+    .usuario-container {
+        @apply flex flex-col justify-center items-center min-h-screen bg-gradient-to-br from-amber-300 to-gray-200 p-4;
+    }
+
+    .usuario-header-title {
+        @apply text-4xl font-bold text-gray-800 mb-8 text-center;
+    }
+
+    .usuario-card {
+        @apply p-8 bg-white shadow-2xl rounded-2xl w-full max-w-lg text-center transition-all duration-300 ease-in-out transform hover:-translate-y-1;
+    }
+
+    .usuario-welcome-title {
+        @apply text-3xl font-bold mb-6 text-center bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent;
+    }
+
+    .usuario-details {
+        @apply text-left mt-4 border-t border-gray-100 pt-6;
+    }
+
+    .usuario-details p {
+        @apply text-lg text-gray-700 my-2;
+    }
+
+    .usuario-details strong {
+        @apply font-semibold text-gray-800;
+    }
+
+    .logout-button {
+        @apply w-full md:w-auto mt-8 py-3 px-8 font-semibold rounded-lg shadow-md text-white bg-gradient-to-r from-red-600 to-pink-500 transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500;
+    }
+
+    .loading-text {
+        @apply mt-2 text-xl text-gray-600;
+    }
+}
