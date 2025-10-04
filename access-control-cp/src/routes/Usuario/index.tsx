@@ -19,7 +19,8 @@ export default function Usuario() {
   }, [navigate]);
 
   const handleLogout = () => {
-    alert("Simulação de Logout.");
+    localStorage.removeItem('usuario');
+        navigate('/');
   };
 
   return (
