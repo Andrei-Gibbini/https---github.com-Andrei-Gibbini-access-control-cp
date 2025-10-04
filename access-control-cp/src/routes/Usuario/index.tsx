@@ -24,14 +24,16 @@ export default function Usuario() {
   };
 
   return (
-    <main>
-      <h1>Página do Usuário</h1>
+    <main className="usuario-container">
+      <h1 className="usuario-header-title">Página do Usuário</h1>
 
       {usuario ? (
-        <div>
-          <h2>Bem-vindo(a), {usuario.nome}!</h2>
+        <div className="usuario-card">
+          <h2 className="usuario-welcome-title">
+            Bem-vindo(a), {usuario.nome}!
+          </h2>
 
-          <div>
+          <div className="usuario-details">
             <p>
               <strong>Nome Completo:</strong> {usuario.nome}
             </p>
@@ -40,10 +42,12 @@ export default function Usuario() {
             </p>
           </div>
 
-          <button onClick={handleLogout}>Sair do Sistema</button>
+          <button onClick={handleLogout} className="logout-button">
+            Sair do Sistema
+          </button>
         </div>
       ) : (
-        <p>Verificando credenciais...</p>
+        <p className="loading-text">Verificando credenciais...</p>
       )}
     </main>
   );
